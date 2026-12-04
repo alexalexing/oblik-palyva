@@ -1,6 +1,27 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Облік палива</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#66772a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#66772a;color:#f6f7ec;font:18px system-ui,sans-serif;text-align:center}img{width:96px;border-radius:22%}a{color:#f6f7ec}</style></head>
-<body><div><img src="icon-192.png" alt=""><p>Відкриваю «Облік палива»…</p><p><a id="go" href="https://claude.ai/artifact/4jafPYfhv8oP7DraEiC7Ys">Натисніть, якщо не відкрилось</a></p></div>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});setTimeout(()=>location.replace(document.getElementById("go").href),600);</script>
+<script>
+var APP="https://claude.ai/artifact/4jafPYfhv8oP7DraEiC7Ys";
+if(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone)location.replace(APP);
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#66772a;color:#f6f7ec;font:18px/1.45 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:128px;border-radius:22%;box-shadow:0 6px 20px rgba(0,0,0,.3)}h1{font-size:28px;margin:18px 0 6px}
+button,.open{display:block;width:100%;max-width:320px;margin:14px auto 0;font:700 18px system-ui;border:0;border-radius:12px;padding:16px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+button{background:#f6f7ec;color:#3d4815}.open{background:transparent;color:#f6f7ec;border:2px solid rgba(246,247,236,.6)}
+ol{text-align:left;max-width:320px;margin:16px auto 0;padding-left:22px}[hidden]{display:none!important}</style></head>
+<body><main>
+<img src="icon-192.png" alt="">
+<h1>Облік палива</h1>
+<button id="inst" hidden>Встановити застосунок</button>
+<div id="how"><ol><li>Натисніть <b>⋮</b> угорі справа в Chrome.</li><li>Виберіть <b>«Встановити застосунок»</b> (або «Додати на головний екран», потім <b>«Встановити»</b>).</li></ol></div>
+<p id="done" hidden>Встановлено. Відкривайте з іконки на робочому столі.</p>
+<a class="open" href="https://claude.ai/artifact/4jafPYfhv8oP7DraEiC7Ys">Відкрити без встановлення</a>
+</main>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+var ev=null,b=document.getElementById("inst");
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;b.hidden=false;document.getElementById("how").hidden=true});
+b.onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true})};
+addEventListener("appinstalled",function(){b.hidden=true;document.getElementById("how").hidden=true;document.getElementById("done").hidden=false});
+</script>
 </body></html>
